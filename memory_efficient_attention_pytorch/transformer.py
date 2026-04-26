@@ -8,7 +8,7 @@ from memory_efficient_attention_pytorch import FlashAttention, Attention
 from memory_efficient_attention_pytorch.reversible import ReversibleSequence
 
 def exists(val):
-    return val is not None
+    pass
 
 class PreNorm(nn.Module):
     def __init__(self, dim, fn):
@@ -17,8 +17,7 @@ class PreNorm(nn.Module):
         self.norm = nn.LayerNorm(dim)
 
     def forward(self, x, **kwargs):
-        x = self.norm(x)
-        return self.fn(x, **kwargs)
+        pass
 
 class FeedForward(nn.Module):
     def __init__(self, dim, mult = 4, chunks = 1):
@@ -32,12 +31,7 @@ class FeedForward(nn.Module):
         )
 
     def forward(self, x):
-        if self.chunks <= 1:
-            return self.net(x)
-
-        chunks = x.chunk(self.chunks, dim = 1)
-        out = [self.net(chunk) for chunk in chunks]
-        return torch.cat(out, dim = 1)
+        pass
 
 class Transformer(nn.Module):
     def __init__(
@@ -78,17 +72,4 @@ class Transformer(nn.Module):
         )
 
     def forward(self, x, labels = None):
-        device = x.device
-        x = self.token_emb(x)
-
-        pos_emb = self.pos_emb(torch.arange(x.shape[-2], device = device))
-        x = x + pos_emb
-
-        x = self.net(x)
-
-        logits = self.to_logits(x)
-
-        if not exists(labels):
-            return logits
-
-        return F.cross_entropy(rearrange(logits, 'b n d -> b d n'), labels)
+        pass
